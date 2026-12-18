@@ -20,7 +20,7 @@ npm test
 npm run server   # http://127.0.0.1:8123
 ```
 
-The demo access code is `DEMOFOLIO2026`. The page only stores a PBKDF2 check value, never the code.
+No sign-up or login. On first open the app fills itself with invented sample receipts so you can click around right away. Everything stays in your browser; clearing site data resets it.
 
 ## Layout
 

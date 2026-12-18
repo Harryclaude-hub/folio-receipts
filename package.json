@@ -7,7 +7,6 @@
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "server": "python -m http.server 8123 --bind 127.0.0.1",
-    "icons": "node werkzeuge/icons.mjs",
-    "neuer-code": "node werkzeuge/neuer-code.mjs"
+    "icons": "node werkzeuge/icons.mjs"
   }
 }

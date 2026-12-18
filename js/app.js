@@ -2,7 +2,7 @@
 // Karten in dashboard.js, die Rechnungsmaske in editor.js, Sicherung und Uebertragung in uebertragung.js.
 
 import * as S from './speicher.js';
-import * as Z from './zugang.js';
+import { demoDatenAnlegen } from './demo.js';
 import {
   heuteIso, datumAnzeigen, faelligeWiederholungen, rechnungSummen, baumSummen, saetzeSortiert, kinderVon,
   nachkommenIds, pfadNamen, neueRechnung, kopieVon, pruefeRechnung, pruefeKnoten, neuerKnoten,
@@ -41,48 +41,8 @@ window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); inst
 
 async function boot() {
   swRegistrieren();
-  if (!Z.istEntsperrt()) { zeigeTor(); return; }
+  await demoDatenAnlegen();
   await starte();
-}
-
-function zeigeTor() {
-  const code = h('input', {
-    type: 'text', id: 'code', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false',
-    maxlength: '24', placeholder: 'XXXX-XXXX-XXXX', 'aria-label': 'Zugangscode',
-  });
-  const merken = h('input', { type: 'checkbox', id: 'merken', checked: true });
-  const fehler = h('p', { class: 'fehler', role: 'alert' });
-  const knopf = h('button', { type: 'submit', class: 'knopf primaer', text: 'Öffnen' });
-  const form = h('form', {
-    onsubmit: async (e) => {
-      e.preventDefault();
-      fehler.textContent = '';
-      knopf.disabled = true; knopf.textContent = 'Prüfe …';
-      try {
-        const res = await Z.pruefen(code.value);
-        if (res.ok) {
-          Z.merken(merken.checked);
-          wurzel.replaceChildren();
-          await starte();
-          return;
-        }
-        fehler.textContent = res.warten > 0 ? `Zu viele Versuche. Bitte ${res.warten} Sekunden warten.` : 'Der Code stimmt nicht.';
-      } catch {
-        fehler.textContent = 'Die Prüfung ging nicht. Bitte die Seite über https öffnen.';
-      }
-      knopf.disabled = false; knopf.textContent = 'Öffnen';
-      code.focus();
-    },
-  },
-  h('label', { class: 'feld' }, h('span', { class: 'feld-name', text: 'Zugangscode' }), code),
-  h('label', { class: 'haken' }, merken, h('span', { text: 'Auf diesem Gerät angemeldet bleiben' })),
-  fehler, knopf);
-  wurzel.replaceChildren(h('main', { class: 'tor' }, h('div', { class: 'tor-karte' },
-    h('img', { src: 'icons/icon.svg', alt: '', width: '48', height: '48' }),
-    h('h1', { text: 'Folio' }),
-    h('p', { text: 'Rechnungen sammeln, ordnen und mitrechnen. Alles bleibt auf diesem Gerät.' }),
-    form)));
-  code.focus();
 }
 
 function zeigeFehlerSeite(text) {
@@ -787,7 +747,6 @@ function menue(ordnerId) {
     installAngebot ? { text: 'Als App installieren', symbol: 'plus', aktion: appInstallieren } : null,
     { text: 'Darstellung', symbol: 'bild', aktion: darstellung },
     { text: 'Speicher und Hilfe', symbol: 'beleg', aktion: speicherInfo },
-    { text: 'Sperren', symbol: 'schloss', aktion: sperren },
   ]);
 }
 
@@ -796,12 +755,6 @@ async function appInstallieren() {
   installAngebot.prompt();
   await installAngebot.userChoice.catch(() => {});
   installAngebot = null;
-}
-
-function sperren() {
-  Z.sperren();
-  location.hash = '#/';
-  location.reload();
 }
 
 function darstellung() {

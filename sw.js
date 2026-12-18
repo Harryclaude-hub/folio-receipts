@@ -3,7 +3,7 @@
 const FASSUNG = 'folio-v3';
 const DATEIEN = [
   './', './index.html', './stil.css', './manifest.webmanifest',
-  './js/app.js', './js/rechnen.js', './js/speicher.js', './js/zugang.js', './js/konfig.js',
+  './js/app.js', './js/rechnen.js', './js/speicher.js', './js/demo.js',
   './js/foto.js', './js/ui.js', './js/export.js', './js/pdf.js', './js/zip.js', './js/theme.js',
   './js/symbole.js', './js/auswertung.js', './js/krypto.js', './js/zustand.js', './js/diagramm.js',
   './js/dashboard.js', './js/editor.js', './js/uebertragung.js',
