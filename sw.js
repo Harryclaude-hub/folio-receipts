@@ -1,8 +1,8 @@
 // Service Worker: App-Dateien aus dem Netz, der Zwischenspeicher dient nur als Ersatz (offline).
 // Die Belege selbst liegen in IndexedDB und werden hier nie angefasst.
-const FASSUNG = 'folio-v3';
+const FASSUNG = 'folio-v4';
 const DATEIEN = [
-  './', './index.html', './stil.css', './manifest.webmanifest',
+  './', './index.html', './stil.css', './apple.css', './manifest.webmanifest',
   './js/app.js', './js/rechnen.js', './js/speicher.js', './js/demo.js',
   './js/foto.js', './js/ui.js', './js/export.js', './js/pdf.js', './js/zip.js', './js/theme.js',
   './js/symbole.js', './js/auswertung.js', './js/krypto.js', './js/zustand.js', './js/diagramm.js',

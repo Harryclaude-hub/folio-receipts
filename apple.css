@@ -1,0 +1,8 @@
+/* Design layer: neutral surfaces, system type, softer corners. Look only, remove the file and the app works the same. */
+:root{--hintergrund:#f2f2f7;--flaeche:#fff;--flaeche-2:#ebebf0;--rand:#e1e1e6;--rand-stark:#aeaeb4;--text:#1c1c1e;--text-leise:#636366;--akzent:#2d3fd0;--akzent-weich:#e6e9fb;--steuer:#9a6200;--gefahr:#c9151e;--ok:#1f7a3a;--radius:10px;--radius-m:16px;--radius-l:20px;--serife:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hintergrund:#000;--flaeche:#1c1c1e;--flaeche-2:#2c2c2e;--rand:#38383a;--rand-stark:#6e6e73;--text:#f5f5f7;--text-leise:#a1a1a6;--akzent:#8a96ff;--akzent-text:#0b0f3a;--akzent-weich:#1d2150;--steuer:#ffc45e;--gefahr:#ff6961;--ok:#32d74b}}
+:root[data-theme="dark"]{--hintergrund:#000;--flaeche:#1c1c1e;--flaeche-2:#2c2c2e;--rand:#38383a;--rand-stark:#6e6e73;--text:#f5f5f7;--text-leise:#a1a1a6;--akzent:#8a96ff;--akzent-text:#0b0f3a;--akzent-weich:#1d2150;--steuer:#ffc45e;--gefahr:#ff6961;--ok:#32d74b}
+body{letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.kpi-zahl,.kachel-name,.kachel-betrag,.rz-brutto,.sl-marke,.dlg-titel{letter-spacing:-.025em}
+.kpi-zahl,.kachel-betrag,.rz-brutto,.anst-betrag,.laden-betrag{font-weight:700}
+.kpi-zahl{text-decoration:none!important;border:0!important}
