@@ -2,6 +2,7 @@
   "name": "folio",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Folio: Rechnungen fotografieren, ordnen und mitrechnen. Reine Browser-App, Daten bleiben auf dem Geraet.",
   "type": "module",
   "scripts": {
